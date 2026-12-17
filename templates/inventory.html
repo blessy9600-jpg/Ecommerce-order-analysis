@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Inventory management</h1><p>Stock levels update automatically when orders are placed, edited, cancelled or deleted.</p></div>
+</div>
+<div id="invAlert"></div>
+<div class="grid g-4 mb" id="invKpis"></div>
+<div class="card">
+  <div class="tabs" id="invTabs">
+    <button data-tab="all" class="active">All stock</button><button data-tab="low">Low stock</button><button data-tab="out">Out of stock</button><button data-tab="history">History</button>
+  </div>
+  <div class="toolbar" id="stockTools">
+    <div class="grow"><svg class="i"><use href="#i-search"/></svg><input class="input" id="fQ" placeholder="Search products…" aria-label="Search stock"></div>
+  </div>
+  <div class="toolbar hidden" id="histTools">
+    <select class="select" id="hProduct" aria-label="Product"><option value="">All products</option></select>
+    <input class="input" type="date" id="hStart" aria-label="From"><input class="input" type="date" id="hEnd" aria-label="To"><button class="btn" id="hClear">Clear</button>
+  </div>
+  <div class="table-wrap"><table class="t" id="tbl"><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
+  <div class="pager" id="pager"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/inventory.js') }}"></script>{% endblock %}

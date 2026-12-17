@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 id="anTitle">Analytics</h1><p id="anSub">Insights calculated from your real order data.</p></div>
+</div>
+<div class="tabs" id="anTabs">
+  <button data-tab="sales"><svg class="i"><use href="#i-trend"/></svg>Sales</button>
+  <button data-tab="products"><svg class="i"><use href="#i-package"/></svg>Products</button>
+  <button data-tab="customers"><svg class="i"><use href="#i-users"/></svg>Customers</button>
+  <button data-tab="delays"><svg class="i"><use href="#i-clock"/></svg>Delays</button>
+  <button data-tab="forecast"><svg class="i"><use href="#i-zap"/></svg>AI Prediction</button>
+  <button data-tab="recommend"><svg class="i"><use href="#i-gift"/></svg>Recommendations</button>
+</div>
+<div id="panel"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/analytics.js') }}"></script>{% endblock %}

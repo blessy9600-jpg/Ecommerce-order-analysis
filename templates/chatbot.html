@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>AI assistant</h1><p>Ask about sales, orders, stock and customers. Answers come from your live database.</p></div>
+  <div class="head-actions"><button class="btn" id="clearChat"><svg class="i"><use href="#i-trash"/></svg>Clear chat</button></div>
+</div>
+<div class="card chat">
+  <div class="chat-log" id="log" aria-live="polite"></div>
+  <div class="chat-foot">
+    <div class="chips" id="chips"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <input class="input" id="msg" maxlength="500" placeholder="Ask e.g. “Which product sells the most?”" aria-label="Message" required>
+      <button class="btn btn-primary" id="send" type="submit"><svg class="i"><use href="#i-send"/></svg>Send</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/chatbot.js') }}"></script>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Order tracking</h1><p>Follow every shipment from placement to delivery and post delivery updates.</p></div>
+</div>
+<div id="delayBanner"></div>
+<div class="grid" style="grid-template-columns:minmax(280px,360px) minmax(0,1fr);align-items:start" id="trackGrid">
+  <div class="card" style="padding:16px">
+    <div class="field" style="margin-bottom:12px"><input class="input" id="tQ" placeholder="Order #, tracking ID or customer…" aria-label="Search shipments"></div>
+    <div class="seg" id="tView" style="margin-bottom:12px;width:100%"><button data-v="all" class="active">All</button><button data-v="open">Open</button><button data-v="delayed">Delayed</button><button data-v="delivered">Done</button></div>
+    <div id="tList" style="max-height:640px;overflow-y:auto"></div>
+  </div>
+  <div id="tDetail"><div class="card">{{ '' }}<div class="empty"><svg class="i"><use href="#i-truck"/></svg><b>Select an order</b>Choose a shipment on the left to see its progress.</div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/tracking.js') }}"></script>{% endblock %}

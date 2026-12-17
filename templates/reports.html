@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Reports</h1><p>Generate professional PDF and Excel reports for any date range.</p></div>
+</div>
+<div class="card mb">
+  <div class="toolbar" style="margin:0">
+    <div class="field"><label for="rStart">From</label><input class="input" type="date" id="rStart"></div>
+    <div class="field"><label for="rEnd">To</label><input class="input" type="date" id="rEnd"></div>
+    <div class="seg" id="quick" style="align-self:flex-end">
+      <button data-d="7">7 days</button><button data-d="30" class="active">30 days</button><button data-d="90">90 days</button><button data-d="365">1 year</button>
+    </div>
+  </div>
+</div>
+<div class="grid mb" id="types" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div>
+<div class="card">
+  <div class="card-head"><div><h3 id="pvTitle">Preview</h3><div class="sub" id="pvSub">Choose a report above</div></div>
+    <div class="head-actions"><button class="btn" id="dlXlsx" disabled><svg class="i"><use href="#i-download"/></svg>Excel</button><button class="btn btn-primary" id="dlPdf" disabled><svg class="i"><use href="#i-download"/></svg>PDF</button></div></div>
+  <div id="pvSummary" class="grid mb" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+  <div id="pvBody"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/reports.js') }}"></script>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Customer management</h1><p>Profiles, purchase history, spending and loyalty tiers.</p></div>
+  <div class="head-actions"><button class="btn btn-primary" id="newCustomer"><svg class="i"><use href="#i-plus"/></svg>Add customer</button></div>
+</div>
+<div class="card">
+  <div class="toolbar">
+    <div class="grow"><svg class="i"><use href="#i-search"/></svg><input class="input" id="fQ" placeholder="Search by name or email…" aria-label="Search customers"></div>
+    <select class="select" id="fTier" aria-label="Loyalty tier"><option value="">All tiers</option><option>Platinum</option><option>Gold</option><option>Silver</option><option>Bronze</option><option>New</option></select>
+    <label class="btn" style="cursor:pointer"><input type="checkbox" id="fFreq" style="accent-color:var(--primary)"> Frequent only</label>
+    <button class="btn" id="fClear">Clear</button>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <thead><tr><th class="sortable" data-sort="name">Customer</th><th>Contact</th><th class="sortable" data-sort="orders">Orders</th><th class="sortable" data-sort="spent">Total spent</th>
+      <th class="sortable" data-sort="recent">Last order</th><th>Tier</th><th></th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <div class="pager" id="pager"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/customers.js') }}"></script>{% endblock %}

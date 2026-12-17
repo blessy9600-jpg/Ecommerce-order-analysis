@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Order management</h1><p>Create, track and manage every customer order.</p></div>
+  <div class="head-actions"><button class="btn btn-primary" id="newOrder"><svg class="i"><use href="#i-plus"/></svg>New order</button></div>
+</div>
+<div class="card">
+  <div class="toolbar">
+    <div class="grow"><svg class="i"><use href="#i-search"/></svg><input class="input" id="fQ" placeholder="Search order #, tracking ID, customer name or email…" aria-label="Search orders"></div>
+    <select class="select" id="fStatus" aria-label="Filter by status">
+      <option value="">All statuses</option><option value="open">Open (not delivered)</option>
+      <option>Order Placed</option><option>Processing</option><option>Shipped</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option>
+    </select>
+    <input class="input" type="date" id="fStart" aria-label="From date" title="From date">
+    <input class="input" type="date" id="fEnd" aria-label="To date" title="To date">
+    <button class="btn" id="fClear">Clear</button>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <thead><tr>
+      <th class="sortable" data-sort="id">Order #</th><th class="sortable" data-sort="customer">Customer</th><th class="sortable" data-sort="date">Date</th>
+      <th>Items</th><th class="sortable" data-sort="total">Total</th><th>Payment</th><th class="sortable" data-sort="status">Status</th><th class="sortable" data-sort="expected">Expected</th><th></th>
+    </tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <div class="pager" id="pager"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/orders.js') }}"></script>{% endblock %}

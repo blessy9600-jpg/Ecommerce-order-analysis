@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · {{ app_name }}</title>
+  <script src="{{ asset('js/theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body style="display:grid;place-items:center;padding:24px">
+  <div class="card" style="max-width:480px;text-align:center;padding:40px">
+    <div style="font-family:var(--font-head);font-size:72px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">{{ code }}</div>
+    <h2 style="margin:6px 0 10px">{{ title }}</h2>
+    <p class="muted" style="margin-bottom:24px">{{ message }}</p>
+    <a class="btn btn-primary" href="/">Back to dashboard</a>
+  </div>
+</body>
+</html>

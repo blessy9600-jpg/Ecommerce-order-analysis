@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="dash" data-range="{{ admin.default_range }}">
+  <div class="page-head">
+    <div><h1>Welcome back, {{ admin.full_name.split()[0] }}</h1><p id="rangeText">Here's how your store is performing.</p></div>
+    <div class="head-actions">
+      <div class="seg" id="rangeSeg">
+        <button data-range="7">7D</button><button data-range="30">30D</button><button data-range="90">90D</button><button data-range="365">1Y</button><button data-range="all">All</button>
+      </div>
+      <input class="input" type="date" id="startDate" style="width:150px" aria-label="Start date">
+      <input class="input" type="date" id="endDate" style="width:150px" aria-label="End date">
+      <button class="btn btn-primary" id="applyRange">Apply</button>
+    </div>
+  </div>
+
+  <div id="dashAlerts"></div>
+  <div class="grid g-4 mb" id="kpis"></div>
+
+  <div class="grid g-main mb">
+    <div class="card">
+      <div class="card-head"><div><h3>Sales overview</h3><div class="sub">Revenue and orders (cancelled orders excluded)</div></div>
+        <div class="seg" id="seriesSeg"><button data-s="daily" class="active">Daily</button><button data-s="weekly">Weekly</button><button data-s="monthly">Monthly</button></div></div>
+      <div class="chart-box"><canvas id="salesChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Order status</h3><div class="sub">Distribution in selected period</div></div></div>
+      <div class="chart-box"><canvas id="statusChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid g-main mb">
+    <div class="card">
+      <div class="card-head"><div><h3>Revenue growth</h3><div class="sub">Monthly revenue and month-over-month change · last 12 months</div></div></div>
+      <div class="chart-box"><canvas id="growthChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Top-selling products</h3><div class="sub">By units sold in period</div></div><a class="btn btn-sm btn-ghost" href="/analytics?tab=products">Details</a></div>
+      <div class="list" id="topProducts"></div>
+    </div>
+  </div>
+
+  <div class="grid g-main mb">
+    <div class="card">
+      <div class="card-head"><div><h3>Recent orders</h3><div class="sub">Latest customer orders</div></div><a class="btn btn-sm" href="/orders">View all</a></div>
+      <div class="table-wrap"><table class="t"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th class="num">Total</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Sales performance</h3><div class="sub">Key ratios for the period</div></div></div>
+      <div id="performance"></div>
+    </div>
+  </div>
+
+  <div class="grid g-2">
+    <div class="card"><div class="card-head"><div><h3>Business performance summary</h3><div class="sub">Generated from your data</div></div></div><div id="summary"></div></div>
+    <div class="card"><div class="card-head"><div><h3>Recent activity</h3><div class="sub">What happened in the system</div></div></div><div class="list" id="activity"></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/dashboard.js') }}"></script>{% endblock %}

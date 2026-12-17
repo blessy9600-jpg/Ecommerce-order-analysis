@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Product management</h1><p>Catalogue, pricing, images, categories and stock levels.</p></div>
+  <div class="head-actions">
+    <button class="btn" id="manageCats"><svg class="i"><use href="#i-layers"/></svg>Categories</button>
+    <button class="btn btn-primary" id="newProduct"><svg class="i"><use href="#i-plus"/></svg>Add product</button>
+  </div>
+</div>
+<div class="card">
+  <div class="toolbar">
+    <div class="grow"><svg class="i"><use href="#i-search"/></svg><input class="input" id="fQ" placeholder="Search by product or category name…" aria-label="Search products"></div>
+    <select class="select" id="fCat" aria-label="Category"><option value="">All categories</option></select>
+    <select class="select" id="fStatus" aria-label="Status">
+      <option value="">All statuses</option><option value="in_stock">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="inactive">Inactive</option>
+    </select>
+    <button class="btn" id="fClear">Clear</button>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <thead><tr><th class="sortable" data-sort="id">ID</th><th class="sortable" data-sort="name">Product</th><th class="sortable" data-sort="category">Category</th>
+      <th class="sortable" data-sort="price">Price</th><th class="sortable" data-sort="stock">Stock</th><th class="sortable" data-sort="sales">Total sales</th><th>Status</th><th></th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <div class="pager" id="pager"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/products.js') }}"></script>{% endblock %}

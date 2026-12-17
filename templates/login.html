@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Sign in · {{ app_name }}</title>
+  <link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="{{ asset('js/theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body>
+{% include "_icons.html" %}
+<div class="login-page">
+  <section class="login-art">
+    <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+    <div class="brand" style="padding:0;margin:0"><div class="brand-logo"><svg class="i i-lg"><use href="#i-activity"/></svg></div>
+      <div><div class="brand-name">{{ app_name }}</div><div class="brand-sub" style="color:#a9aef0">E-Commerce Order Analysis</div></div></div>
+    <div class="art-main">
+      <h1>Turn every order into a business decision.</h1>
+      <p>Live sales analytics, inventory control, delivery tracking and AI-assisted forecasting in one dashboard.</p>
+      <div class="feat"><div class="fi"><svg class="i"><use href="#i-chart"/></svg></div>Real-time revenue, product and customer analytics</div>
+      <div class="feat"><div class="fi"><svg class="i"><use href="#i-truck"/></svg></div>Order tracking with automatic delay detection</div>
+      <div class="feat"><div class="fi"><svg class="i"><use href="#i-zap"/></svg></div>Sales forecasting and an AI assistant that reads your data</div>
+    </div>
+    <div class="small" style="color:#a9aef0">© {{ app_name }} · Admin portal</div>
+  </section>
+  <section class="login-form-side">
+    <form class="login-box" method="post" action="{{ url_for('auth.login', next=next) }}" autocomplete="on" id="loginForm">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <h2>Welcome back 👋</h2>
+      <p class="muted" style="margin-bottom:26px">Sign in to your admin account to continue.</p>
+      {% if error %}<div class="alert bad" role="alert"><svg class="i"><use href="#i-alert"/></svg><div class="txt">{{ error }}</div></div>{% endif %}
+      <div class="field" style="margin-bottom:16px"><label for="username" class="req">Username</label>
+        <input class="input" id="username" name="username" required maxlength="50" autocomplete="username" autofocus placeholder="admin"></div>
+      <div class="field" style="margin-bottom:22px"><label for="password" class="req">Password</label>
+        <div class="pw-wrap"><input class="input" id="password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+          <button type="button" id="pwToggle" aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></div></div>
+      <button class="btn btn-primary" style="width:100%;padding:12px" type="submit" id="loginBtn">Sign in</button>
+      <div class="demo-box"><b>Demo credentials</b><br>Username: <code>admin</code> &nbsp; Password: <code>Admin@123</code></div>
+    </form>
+  </section>
+</div>
+<script src="{{ asset('js/login.js') }}"></script>
+</body>
+</html>

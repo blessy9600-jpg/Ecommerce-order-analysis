@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Profile &amp; settings</h1><p>Manage your account, security and dashboard preferences.</p></div>
+</div>
+<div class="grid g-2 mb">
+  <div class="card">
+    <div class="card-head"><div><h3>Admin profile</h3><div class="sub" id="pfMeta"></div></div></div>
+    <form id="profileForm" novalidate>
+      <div class="field mb"><label>Username</label><input class="input" id="pfUser" disabled></div>
+      <div class="field mb"><label for="pfName">Full name</label><input class="input" id="pfName" name="full_name" data-label="full_name" required maxlength="100"></div>
+      <div class="field mb"><label for="pfEmail">Email</label><input class="input" id="pfEmail" name="email" data-label="email" type="email" required maxlength="150"></div>
+      <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h3>Change password</h3><div class="sub">At least 8 characters with a letter and a number</div></div></div>
+    <form id="pwForm" novalidate>
+      <div class="field mb"><label for="pwCur">Current password</label><input class="input" id="pwCur" name="current_password" data-label="current_password" type="password" autocomplete="current-password" required></div>
+      <div class="field mb"><label for="pwNew">New password</label><input class="input" id="pwNew" name="new_password" data-label="new_password" type="password" autocomplete="new-password" required minlength="8"></div>
+      <div class="field mb"><label for="pwCon">Confirm new password</label><input class="input" id="pwCon" name="confirm_password" data-label="confirm_password" type="password" autocomplete="new-password" required></div>
+      <button class="btn btn-primary" type="submit">Update password</button>
+    </form>
+  </div>
+</div>
+<div class="grid g-2">
+  <div class="card">
+    <div class="card-head"><div><h3>Dashboard preferences</h3><div class="sub">Applied each time you open the dashboard</div></div></div>
+    <form id="prefForm" novalidate>
+      <div class="field mb"><label for="stRange">Default date range</label><select class="select" id="stRange" name="default_range"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="all">All time</option></select></div>
+      <div class="field mb"><label for="stRecent">Recent orders shown on dashboard</label><input class="input" id="stRecent" name="recent_orders_count" type="number" min="3" max="25" required></div>
+      <div class="field mb"><label for="stTheme">Theme</label><select class="select" id="stTheme" name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+      <button class="btn btn-primary" type="submit">Save preferences</button>
+    </form>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h3>System information</h3><div class="sub">Technical details and data volume</div></div></div>
+    <div id="sysInfo"><div class="skeleton" style="height:120px"></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/settings.js') }}"></script>{% endblock %}

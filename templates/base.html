@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="{{ admin.theme if admin else 'dark' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}{{ page_title }}{% endblock %} · {{ app_name }}</title>
+  <link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="{{ asset('js/theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body>
+{% include "_icons.html" %}
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('page_dashboard') }}">
+      <div class="brand-logo"><svg class="i i-lg"><use href="#i-activity"/></svg></div>
+      <div><div class="brand-name">{{ app_name }}</div><div class="brand-sub">Order Analytics</div></div>
+    </a>
+    <nav class="nav">
+      <div class="nav-label">Overview</div>
+      <a href="/" class="{{ 'active' if active == 'dashboard' }}"><svg class="i"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="/orders" class="{{ 'active' if active == 'orders' }}"><svg class="i"><use href="#i-cart"/></svg>Orders</a>
+      <a href="/products" class="{{ 'active' if active == 'products' }}"><svg class="i"><use href="#i-package"/></svg>Products</a>
+      <a href="/customers" class="{{ 'active' if active == 'customers' }}"><svg class="i"><use href="#i-users"/></svg>Customers</a>
+      <a href="/tracking" class="{{ 'active' if active == 'tracking' }}"><svg class="i"><use href="#i-truck"/></svg>Order Tracking<span class="badge-count hidden" id="navTracking"></span></a>
+      <div class="nav-label">Analytics</div>
+      <a href="/analytics?tab=sales" class="{{ 'active' if active == 'analytics' }}"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+      <a href="/analytics?tab=sales" class="sub">Sales Analysis</a>
+      <a href="/analytics?tab=products" class="sub">Product Performance</a>
+      <a href="/analytics?tab=customers" class="sub">Customer Behaviour</a>
+      <a href="/analytics?tab=delays" class="sub">Delay Detection</a>
+      <a href="/analytics?tab=forecast" class="sub">AI Prediction</a>
+      <a href="/analytics?tab=recommend" class="sub">Recommendations</a>
+      <div class="nav-label">Operations</div>
+      <a href="/inventory" class="{{ 'active' if active == 'inventory' }}"><svg class="i"><use href="#i-layers"/></svg>Inventory<span class="badge-count hidden" id="navInventory"></span></a>
+      <a href="/chatbot" class="{{ 'active' if active == 'chatbot' }}"><svg class="i"><use href="#i-chat"/></svg>AI Assistant</a>
+      <a href="/reports" class="{{ 'active' if active == 'reports' }}"><svg class="i"><use href="#i-file"/></svg>Reports</a>
+      <div class="nav-label">System</div>
+      <a href="/settings" class="{{ 'active' if active == 'settings' }}"><svg class="i"><use href="#i-sliders"/></svg>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-card">
+        <div class="avatar">{{ (admin.full_name or admin.username)[:1]|upper }}</div>
+        <div style="min-width:0;flex:1"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ admin.full_name }}</div><div class="small faint">Administrator</div></div>
+        <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="icon-btn" type="submit" title="Sign out" aria-label="Sign out"><svg class="i"><use href="#i-logout"/></svg></button></form>
+      </div>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="page-title">{{ page_title }}</div>
+      <div class="search-wrap">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input id="globalSearch" type="search" placeholder="Search orders, products, customers…" autocomplete="off" aria-label="Global search">
+        <span class="kbd">/</span>
+        <div class="dropdown search-results hidden" id="searchResults"></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"></button>
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="dot hidden" id="notifDot">0</span></button>
+        <div class="dropdown notif-panel hidden" id="notifPanel">
+          <div class="panel-head"><span>Notifications</span><span style="display:flex;gap:6px"><button class="btn btn-sm btn-ghost" id="notifReadAll">Mark all read</button><button class="btn btn-sm btn-ghost" id="notifClear">Clear read</button></span></div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
+    </header>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ asset('js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
